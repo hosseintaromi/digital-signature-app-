@@ -1,0 +1,121 @@
+{
+  "info": {
+    "_postman_id": "a7f7c1f4-4a8f-4e7e-9b7f-0ef5d8c8f1b2",
+    "name": "Fanar PKE Mock",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000", "type": "string" },
+    { "key": "tokenType", "value": "usb", "type": "string" },
+    { "key": "slotId", "value": "1", "type": "string" },
+    { "key": "keyAlias", "value": "SelfSigned", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Get Slots",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/token/{{tokenType}}/slots",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "token", "{{tokenType}}", "slots"]
+        }
+      }
+    },
+    {
+      "name": "Get Aliases",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pin\": \"1234\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/token/{{tokenType}}/aliases/{{slotId}}",
+          "host": ["{{baseUrl}}"],
+          "path": [
+            "api",
+            "v1",
+            "token",
+            "{{tokenType}}",
+            "aliases",
+            "{{slotId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Certificates",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/token/{{tokenType}}/certificates/{{slotId}}",
+          "host": ["{{baseUrl}}"],
+          "path": [
+            "api",
+            "v1",
+            "token",
+            "{{tokenType}}",
+            "certificates",
+            "{{slotId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Sign PDF",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dataToBeSigned\": \"JVBERi0xLjQK\",\n  \"slotId\": 1,\n  \"keyAlias\": \"SelfSigned\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/token/{{tokenType}}/sign/pdf",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "token", "{{tokenType}}", "sign", "pdf"]
+        }
+      }
+    },
+    {
+      "name": "Sign Raw",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dataToBeSigned\": \"SGVsbG8=\",\n  \"slotId\": 1,\n  \"keyAlias\": \"SelfSigned\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/token/{{tokenType}}/sign/raw",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "token", "{{tokenType}}", "sign", "raw"]
+        }
+      }
+    },
+    {
+      "name": "Get Certificate",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"keyAlias\": \"SelfSigned\",\n  \"slotId\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/token/{{tokenType}}/certificate",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "token", "{{tokenType}}", "certificate"]
+        }
+      }
+    }
+  ]
+}
